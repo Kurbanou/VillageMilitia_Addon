@@ -5,21 +5,15 @@
       "identifier": "custom:villager_guard",
       "is_spawnable": true,
       "is_summonable": true,
-      "is_experimental": false,
-      "runtime_identifier": "minecraft:villager_v2"
+      "is_experimental": false
     },
     "component_groups": {},
     "components": {
       "minecraft:type_family": {
         "family": ["villager_guard", "villager", "mob"]
       },
-      "minecraft:health": {
-        "value": 40,
-        "max": 40
-      },
-      "minecraft:movement": {
-        "value": 0.25
-      },
+      "minecraft:health": { "value": 40, "max": 40 },
+      "minecraft:movement": { "value": 0.25 },
       "minecraft:navigation.walk": {
         "can_path_over_water": true,
         "avoid_water": false
@@ -35,9 +29,7 @@
       "minecraft:equipment": {
         "table": "loot_tables/entities/villager_guard.json"
       },
-      "minecraft:attack": {
-        "damage": 6
-      },
+      "minecraft:attack": { "damage": 6 },
       "minecraft:behavior.melee_attack": {
         "priority": 2,
         "speed_multiplier": 1.0,
@@ -72,10 +64,7 @@
         "priority": 7,
         "look_distance": 8
       },
-      "minecraft:collision_box": {
-        "width": 0.6,
-        "height": 1.9
-      },
+      "minecraft:collision_box": { "width": 0.6, "height": 1.9 },
       "minecraft:nameable": {},
       "minecraft:persistent": {}
     }
