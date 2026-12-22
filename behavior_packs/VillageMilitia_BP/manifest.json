@@ -1,0 +1,30 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Village Militia BP",
+    "description": "Жители становятся невидимыми и призывают защитников по удару в колокол",
+    "uuid": "4715f530-e773-4e0c-8d40-8a1d3b266abb",
+    "version": [1, 0, 0],
+    "min_engine_version": [1, 26, 0]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "daba1678-553f-4a50-923d-daad100497cb",
+      "version": [1, 0, 0]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "47817098-67b5-48b0-ba4d-3f92565ccb87",
+      "entry": "scripts/main.js",
+      "version": [1, 0, 0]
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.12.0"
+    }
+  ]
+}
