@@ -5,7 +5,7 @@
     "description": "Ресурсы для защитников деревни",
     "uuid": "50259200-75aa-4d2a-b6b7-775da2882f96",
     "version": [1, 0, 0],
-    "min_engine_version": [1, 26, 0]
+    "min_engine_version": [1, 21, 120]
   },
   "modules": [
     {
@@ -13,5 +13,6 @@
       "uuid": "b990b6db-50b8-4003-ba6d-0d2814b4a8a4",
       "version": [1, 0, 0]
     }
-  ]
+  ],
+  "capabilities": ["pbr"]
 }
