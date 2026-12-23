@@ -1,72 +1,725 @@
 {
-  "format_version": "1.16.0",
+  "format_version": "1.21.130",
   "minecraft:entity": {
     "description": {
       "identifier": "custom:villager_guard",
       "is_spawnable": true,
-      "is_summonable": true,
-      "is_experimental": false
+      "is_summonable": true
     },
-    "component_groups": {},
-    "components": {
-      "minecraft:type_family": {
-        "family": ["villager_guard", "villager", "mob"]
+    "component_groups": {
+      "mn:aggro": {
+        "minecraft:angry": {
+          "broadcast_anger": false,
+          "duration": 30,
+          "calm_event": {
+            "event": "mn:stop_aggro",
+            "target": "self"
+          }
+        }
       },
-      "minecraft:health": { "value": 40, "max": 40 },
-      "minecraft:movement": { "value": 0.25 },
-      "minecraft:navigation.walk": {
-        "can_path_over_water": true,
-        "avoid_water": false
+      "biome_desert": {
+        "minecraft:mark_variant": {
+          "value": 1
+        }
+      },
+      "biome_jungle": {
+        "minecraft:mark_variant": {
+          "value": 2
+        }
+      },
+      "biome_savanna": {
+        "minecraft:mark_variant": {
+          "value": 3
+        }
+      },
+      "biome_snow": {
+        "minecraft:mark_variant": {
+          "value": 4
+        }
+      },
+      "biome_swamp": {
+        "minecraft:mark_variant": {
+          "value": 5
+        }
+      },
+      "biome_taiga": {
+        "minecraft:mark_variant": {
+          "value": 6
+        }
+      },
+      "mn:hired_gear": {
+        "minecraft:equipment": {
+          "table": "loot_tables/guard_villagers/sword_gear_plain.json"
+        }
+      },
+      "mn:raid_alert": {
+        "minecraft:timer": {
+          "looping": false,
+          "time": 300,
+          "time_down_event": {
+            "event": "mn:raid_end",
+            "target": "self"
+          }
+        },
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 3,
+          "must_see": false,
+          "reselect_targets": true,
+          "within_radius": 64,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "any_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "monster"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "hoglin_adult"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "zoglin"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "hoglin_baby"
+                      }
+                    ]
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "creeper"
+                  }
+                ]
+              },
+              "max_dist": 12,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "mn_threat"
+                  },
+                  {
+                    "test": "has_mob_effect",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "village_hero"
+                  }
+                ]
+              },
+              "max_dist": 20,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "any_of": [
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "illager"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "ravager"
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "value": "witch"
+                  }
+                ]
+              },
+              "max_dist": 64,
+              "reevaluate_description": true
+            }
+          ]
+        },
+        "minecraft:behavior.move_towards_target": {
+          "priority": 2,
+          "speed_multiplier": 0.9,
+          "within_radius": 64
+        }
+      },
+      "mn:raid_restore": {
+        "minecraft:behavior.nearest_attackable_target": {
+          "priority": 3,
+          "must_see": true,
+          "reselect_targets": true,
+          "within_radius": 32,
+          "entity_types": [
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "any_of": [
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "monster"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "hoglin_adult"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "zoglin"
+                      },
+                      {
+                        "test": "is_family",
+                        "subject": "other",
+                        "value": "hoglin_baby"
+                      }
+                    ]
+                  },
+                  {
+                    "test": "is_family",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "creeper"
+                  }
+                ]
+              },
+              "max_dist": 12,
+              "reevaluate_description": true
+            },
+            {
+              "filters": {
+                "all_of": [
+                  {
+                    "test": "has_tag",
+                    "subject": "other",
+                    "value": "mn_threat"
+                  },
+                  {
+                    "test": "has_mob_effect",
+                    "subject": "other",
+                    "operator": "not",
+                    "value": "village_hero"
+                  }
+                ]
+              },
+              "max_dist": 20,
+              "reevaluate_description": true
+            }
+          ]
+        },
+        "minecraft:behavior.move_towards_target": {
+          "priority": 2,
+          "speed_multiplier": 0.8,
+          "within_radius": 32
+        }
+      }
+    },
+    "components": {
+      "minecraft:health": {
+        "value": 24,
+        "max": 24
+      },
+      "minecraft:movement": {
+        "value": 0.35
+      },
+      "minecraft:follow_range": {
+        "value": 64
       },
       "minecraft:movement.basic": {},
       "minecraft:jump.static": {},
-      "minecraft:can_climb": {},
+      "minecraft:navigation.walk": {
+        "can_path_over_water": true,
+        "can_pass_doors": true,
+        "can_open_doors": true,
+        "using_door_annotation": true,
+        "avoid_water": true
+      },
+      "minecraft:annotation.open_door": {},
+      "minecraft:collision_box": {
+        "width": 0.6,
+        "height": 1.9
+      },
       "minecraft:physics": {},
       "minecraft:pushable": {
         "is_pushable": true,
         "is_pushable_by_piston": true
       },
-      "minecraft:equipment": {
-        "table": "loot_tables/entities/villager_guard.json"
+      "minecraft:breathable": {
+        "total_supply": 15,
+        "suffocate_time": 0
       },
-      "minecraft:attack": { "damage": 6 },
-      "minecraft:behavior.melee_attack": {
-        "priority": 2,
-        "speed_multiplier": 1.0,
-        "track_target": true
+      "minecraft:nameable": {},
+      "minecraft:persistent": {},
+      "minecraft:is_hidden_when_invisible": {},
+      "minecraft:conditional_bandwidth_optimization": {},
+      "minecraft:type_family": {
+        "family": ["swordsman", "villager_guard", "irongolem", "mob"]
       },
-      "minecraft:behavior.nearest_attackable_target": {
-        "priority": 1,
-        "must_see": true,
-        "within_radius": 20,
-        "entity_types": [
+      "minecraft:hurt_on_condition": {
+        "damage_conditions": [
           {
+            "cause": "lava",
+            "damage_per_tick": 4,
             "filters": {
-              "any_of": [
-                { "test": "is_family", "subject": "other", "value": "zombie" },
-                { "test": "is_family", "subject": "other", "value": "illager" },
-                { "test": "is_family", "subject": "other", "value": "monster" }
-              ]
-            },
-            "max_dist": 20
+              "test": "in_lava",
+              "subject": "self",
+              "operator": "==",
+              "value": true
+            }
           }
         ]
       },
-      "minecraft:behavior.open_door": {
+      "minecraft:damage_sensor": {
+        "triggers": [
+          {
+            "cause": "entity_attack",
+            "on_damage": {
+              "filters": {
+                "test": "is_family",
+                "subject": "other",
+                "value": "villager_guard"
+              }
+            },
+            "deals_damage": "no"
+          }
+        ]
+      },
+      "minecraft:dweller": {
+        "dwelling_type": "village",
+        "dweller_role": "defender",
+        "can_find_poi": false,
+        "can_migrate": true,
+        "first_founding_reward": 0,
+        "update_interval_base": 60,
+        "update_interval_variant": 40
+      },
+      "minecraft:behavior.float": {
+        "priority": 0
+      },
+      "minecraft:behavior.hurt_by_target": {
+        "priority": 1,
+        "entity_types": {
+          "filters": {
+            "all_of": [
+              {
+                "test": "is_family",
+                "subject": "other",
+                "operator": "not",
+                "value": "creeper"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "operator": "not",
+                "value": "villager"
+              },
+              {
+                "test": "is_family",
+                "subject": "other",
+                "operator": "not",
+                "value": "villager_guard"
+              },
+              {
+                "test": "has_mob_effect",
+                "subject": "other",
+                "operator": "not",
+                "value": "village_hero"
+              }
+            ]
+          }
+        }
+      },
+      "minecraft:behavior.nearest_attackable_target": {
         "priority": 3,
-        "close_door_after": true
+        "must_see": true,
+        "reselect_targets": true,
+        "within_radius": 32,
+        "entity_types": [
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "any_of": [
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "monster"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "hoglin_adult"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "zoglin"
+                    },
+                    {
+                      "test": "is_family",
+                      "subject": "other",
+                      "value": "hoglin_baby"
+                    }
+                  ]
+                },
+                {
+                  "test": "is_family",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "creeper"
+                }
+              ]
+            },
+            "max_dist": 12,
+            "reevaluate_description": true
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "test": "has_tag",
+                  "subject": "other",
+                  "value": "mn_threat"
+                },
+                {
+                  "test": "has_mob_effect",
+                  "subject": "other",
+                  "operator": "not",
+                  "value": "village_hero"
+                }
+              ]
+            },
+            "max_dist": 20,
+            "reevaluate_description": true
+          }
+        ]
+      },
+      "minecraft:attack": {
+        "damage": 8
+      },
+      "minecraft:behavior.melee_box_attack": {
+        "priority": 1,
+        "track_target": true,
+        "speed_multiplier": 0.85
+      },
+      "minecraft:behavior.move_towards_target": {
+        "priority": 2,
+        "speed_multiplier": 0.8,
+        "within_radius": 32
+      },
+      "minecraft:behavior.move_through_village": {
+        "priority": 4,
+        "speed_multiplier": 0.6,
+        "only_at_night": true
+      },
+      "minecraft:behavior.move_towards_dwelling_restriction": {
+        "priority": 5,
+        "speed_multiplier": 0.85
       },
       "minecraft:behavior.random_stroll": {
-        "priority": 6,
-        "speed_multiplier": 1.0
+        "priority": 8,
+        "speed_multiplier": 0.6,
+        "xz_dist": 16
       },
       "minecraft:behavior.look_at_player": {
-        "priority": 7,
-        "look_distance": 8
+        "priority": 9,
+        "look_distance": 6,
+        "look_time": {
+          "min": 1,
+          "max": 2
+        }
       },
-      "minecraft:collision_box": { "width": 0.6, "height": 1.9 },
-      "minecraft:nameable": {},
-      "minecraft:persistent": {}
+      "minecraft:behavior.random_look_around": {
+        "priority": 10
+      },
+      "minecraft:equipment": {
+        "table": "loot_tables/guard_villagers/sword_gear.json"
+      },
+      "minecraft:on_target_acquired": {
+        "event": "mn:become_aggro",
+        "target": "self"
+      },
+      "minecraft:on_target_escape": {
+        "event": "mn:stop_aggro",
+        "target": "self"
+      }
+    },
+    "events": {
+      "minecraft:entity_spawned": {
+        "sequence": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "desert"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "mesa"
+                }
+              ]
+            },
+            "add": {
+              "component_groups": ["biome_desert"]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "jungle"
+            },
+            "add": {
+              "component_groups": ["biome_jungle"]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "savanna"
+            },
+            "add": {
+              "component_groups": ["biome_savanna"]
+            }
+          },
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "all_of": [
+                    {
+                      "test": "has_biome_tag",
+                      "operator": "==",
+                      "value": "cold"
+                    },
+                    {
+                      "test": "has_biome_tag",
+                      "operator": "!=",
+                      "value": "ocean"
+                    }
+                  ]
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "frozen"
+                }
+              ]
+            },
+            "add": {
+              "component_groups": ["biome_snow"]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "swamp"
+            },
+            "add": {
+              "component_groups": ["biome_swamp"]
+            }
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "any_of": [
+                    {
+                      "test": "has_biome_tag",
+                      "operator": "==",
+                      "value": "taiga"
+                    },
+                    {
+                      "test": "has_biome_tag",
+                      "operator": "==",
+                      "value": "extreme_hills"
+                    }
+                  ]
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "!=",
+                  "value": "cold"
+                }
+              ]
+            },
+            "add": {
+              "component_groups": ["biome_taiga"]
+            }
+          }
+        ]
+      },
+      "mn:become_aggro": {
+        "add": {
+          "component_groups": ["mn:aggro"]
+        }
+      },
+      "mn:stop_aggro": {
+        "remove": {
+          "component_groups": ["mn:aggro"]
+        }
+      },
+      "mn:spawn_hired": {
+        "sequence": [
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "desert"
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "mesa"
+                }
+              ]
+            },
+            "add": {
+              "component_groups": ["biome_desert"]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "jungle"
+            },
+            "add": {
+              "component_groups": ["biome_jungle"]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "savanna"
+            },
+            "add": {
+              "component_groups": ["biome_savanna"]
+            }
+          },
+          {
+            "filters": {
+              "any_of": [
+                {
+                  "all_of": [
+                    {
+                      "test": "has_biome_tag",
+                      "operator": "==",
+                      "value": "cold"
+                    },
+                    {
+                      "test": "has_biome_tag",
+                      "operator": "!=",
+                      "value": "ocean"
+                    }
+                  ]
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "==",
+                  "value": "frozen"
+                }
+              ]
+            },
+            "add": {
+              "component_groups": ["biome_snow"]
+            }
+          },
+          {
+            "filters": {
+              "test": "has_biome_tag",
+              "operator": "==",
+              "value": "swamp"
+            },
+            "add": {
+              "component_groups": ["biome_swamp"]
+            }
+          },
+          {
+            "filters": {
+              "all_of": [
+                {
+                  "any_of": [
+                    {
+                      "test": "has_biome_tag",
+                      "operator": "==",
+                      "value": "taiga"
+                    },
+                    {
+                      "test": "has_biome_tag",
+                      "operator": "==",
+                      "value": "extreme_hills"
+                    }
+                  ]
+                },
+                {
+                  "test": "has_biome_tag",
+                  "operator": "!=",
+                  "value": "cold"
+                }
+              ]
+            },
+            "add": {
+              "component_groups": ["biome_taiga"]
+            }
+          },
+          {
+            "add": {
+              "component_groups": ["mn:hired_gear"]
+            }
+          }
+        ]
+      },
+      "mn:raid_alert": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": ["mn:raid_alert", "mn:raid_restore"]
+            }
+          },
+          {
+            "add": {
+              "component_groups": ["mn:raid_alert"]
+            }
+          }
+        ]
+      },
+      "mn:raid_end": {
+        "sequence": [
+          {
+            "remove": {
+              "component_groups": ["mn:raid_alert", "mn:raid_restore"]
+            }
+          },
+          {
+            "add": {
+              "component_groups": ["mn:raid_restore"]
+            }
+          }
+        ]
+      }
     }
   }
 }

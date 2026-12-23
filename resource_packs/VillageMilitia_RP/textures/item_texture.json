@@ -1,0 +1,21 @@
+{
+  "resource_pack_name": "guard_villagers",
+  "texture_name": "atlas.items",
+  "texture_data": {
+    "mn_swordsman_egg": {
+      "textures": "textures/items/mn_swordsman_egg"
+    },
+    "mn_arbalist_egg": {
+      "textures": "textures/items/mn_arbalist_egg"
+    },
+    "mn_lancer_egg": {
+      "textures": "textures/items/mn_lancer_egg"
+    },
+    "mn_healer_egg": {
+      "textures": "textures/items/mn_healer_egg"
+    },
+    "mn_juggernaut_egg": {
+      "textures": "textures/items/mn_juggernaut_egg"
+    }
+  }
+}
