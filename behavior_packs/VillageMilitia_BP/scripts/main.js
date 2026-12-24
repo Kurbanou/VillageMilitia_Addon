@@ -22,14 +22,12 @@ function loadCooldowns() {
 }
 
 function saveCooldowns(map) {
-  // чистим устаревшие записи, чтобы Map не рос бесконечно
   const now = Date.now();
   const cleaned = new Map();
   for (const [key, entry] of map) {
     if (entry.until > now) cleaned.set(key, entry);
   }
   world.setDynamicProperty(STORAGE_KEY, JSON.stringify([...cleaned]));
-  // синхронизируем in-memory Map с очищенной версией
   map.clear();
   for (const [key, entry] of cleaned) map.set(key, entry);
 }
@@ -53,8 +51,8 @@ function findOrCreateVillageKey(dimension, bellLoc) {
 // ---------- Обработчик колокола ----------
 
 world.afterEvents.playerInteractWithBlock.subscribe((event) => {
-  const { block, player, isFirstEvent } = event;
-  if (!isFirstEvent || block.typeId !== "minecraft:bell") return;
+  const { block, player } = event;
+  if (block.typeId !== "minecraft:bell") return;
 
   const dimension = block.dimension;
   const bellLoc = block.location;
@@ -71,7 +69,8 @@ world.afterEvents.playerInteractWithBlock.subscribe((event) => {
     maxDistance: RADIUS,
   });
 
-  // Кулдаун активен — ждём, даже если стража погибла (вариант A)
+  // Кулдаун активен — ждём, даже если стража погибла.
+  // Это же защищает от двойного срабатывания события (interact + use).
   if (now < until) {
     player.sendMessage(
       aliveGuards.length > 0
@@ -82,13 +81,11 @@ world.afterEvents.playerInteractWithBlock.subscribe((event) => {
   }
 
   // Живые жители в радиусе
-  const villagers = dimension
-    .getEntities({
-      type: VILLAGER_ID,
-      location: bellLoc,
-      maxDistance: RADIUS,
-    })
-    .filter((v) => v.isValid());
+  const villagers = dimension.getEntities({
+    type: VILLAGER_ID,
+    location: bellLoc,
+    maxDistance: RADIUS,
+  });
 
   if (villagers.length === 0) {
     player.sendMessage("§eВ радиусе 50 блоков нет жителей.");
@@ -96,8 +93,7 @@ world.afterEvents.playerInteractWithBlock.subscribe((event) => {
   }
 
   // Удаляем только стражей в радиусе колокола.
-  // Убежавшие дальше RADIUS считаются «дезертирами» и не трогаются —
-  // они не выполняют функцию стражи у колокола.
+  // Убежавшие дальше RADIUS считаются «дезертирами» и не трогаются.
   for (const g of aliveGuards) {
     try {
       g.remove();
